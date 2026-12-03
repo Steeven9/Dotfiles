@@ -31,6 +31,7 @@ fi
 if [[ ! -d ~/.config/k9s ]]; then
     ln -sfv "${PWD}/k9s" ~/.config/k9s
 fi
+cp -fr "${PWD}/k9s/clusters" ~/.local/share/k9s
 
 # extra binaries
 if [[ ! -d "${PWD}/../Scripts" ]]; then
@@ -119,9 +120,9 @@ read -p "Install Mac BT sleep fix? (y/n) " -n 1 -r
 echo
 if [[ "${REPLY}" =~ ^[Yy]$ ]]; then
     brew install blueutil sleepwatcher
-    echo '#!/bin/bash 
+    echo '#!/bin/bash
     /opt/homebrew/bin/blueutil -p 0' >~/.sleep
-    echo '#!/bin/bash 
+    echo '#!/bin/bash
     /opt/homebrew/bin/blueutil -p 1' >~/.wakeup
     chmod +x ~/.sleep ~/.wakeup
     brew services start sleepwatcher

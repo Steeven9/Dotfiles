@@ -110,6 +110,7 @@ export BROWSER=none
 export GPG_TTY=$(tty)
 export HOMEBREW_NO_ENV_HINTS=TRUE
 export XDG_CONFIG_HOME="${HOME}/.config"
+export XDG_DATA_HOME="${HOME}/.local/share"
 
 # Aliases
 . ~/.bash_aliases

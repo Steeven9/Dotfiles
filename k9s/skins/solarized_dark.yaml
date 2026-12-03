@@ -28,7 +28,7 @@ k9s:
     bgColor: *background
     suggestColor: *orange
   info:
-    fgColor: *magenta
+    fgColor: *blue
     sectionColor: *foreground
   dialog:
     fgColor: *foreground
@@ -45,8 +45,8 @@ k9s:
       focusColor: *current_line
     menu:
       fgColor: *foreground
-      keyColor: *magenta
-      numKeyColor: *magenta
+      keyColor: *blue
+      numKeyColor: *blue
     crumbs:
       fgColor: *foreground
       bgColor: *current_line
