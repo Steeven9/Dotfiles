@@ -74,7 +74,7 @@ if [[ "${OSTYPE}" == "linux-gnu"* ]]; then
     sudo ufw default deny incoming
     sudo ufw default allow outgoing
     sudo ufw allow ssh
-    sudo ufw allow 9001/tcp
+    sudo ufw allow 9100/tcp
     sudo ufw enable
 
     # sometimes on servers we don't want to install homebrew; ask

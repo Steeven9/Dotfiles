@@ -111,6 +111,7 @@ export GPG_TTY=$(tty)
 export HOMEBREW_NO_ENV_HINTS=TRUE
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_DATA_HOME="${HOME}/.local/share"
+export NEXT_TELEMETRY_DISABLED=1
 
 # Aliases
 . ~/.bash_aliases
