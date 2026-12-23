@@ -4,7 +4,8 @@ set -euo pipefail
 # usage: ./install.sh [-s]
 #  -s - directly skips installation
 
-TOPGRADE_VERSION=17.9.0
+# https://github.com/topgrade-rs/topgrade/releases
+TOPGRADE_VERSION=18.0.0
 # note: must be both in apt and brew
 COMMON_DEPS=(lsd fzf git curl zsh-syntax-highlighting)
 

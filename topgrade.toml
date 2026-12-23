@@ -64,7 +64,7 @@ assume_yes = true
 # ask_retry = true
 
 # Number of times to automatically retry a step when it fails (default: 0)
-auto_retry = 1
+auto_retry = 0
 
 # Same as ask_retry = false (default: false) - legacy
 # no_retry = true
@@ -141,14 +141,15 @@ cleanup = true
 # "Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 # "Custom command using interactive shell (unix)" = "-i vim_upgrade"
 "Pull repos" = "if [ -d ~/projects/Scripts ]; then ~/projects/Scripts/pullAll.sh; else echo \"Skipped, no Scripts repo found (http://github.com/Steeven9/Scripts)\"; fi"
-"Update containers" = "if [[ \"$(hostname)\" == \"docker\" ]]; then docker start watchtower; else echo \"Skipped, not a Docker stack host\"; fi"
-"Fluxer update" = "if [[ \"$(hostname)\" == \"fluxer\" ]]; then sh install.sh --domain chat.soulsbros.ch --tls proxy --update; else echo \"Skipped\"; fi"
+"Update lab containers" = "if [[ \"$(hostname)\" == \"docker\" ]]; then docker start watchtower; else echo \"Skipped, not a Docker lab host\"; fi"
+"Update prod containers" = "if [[ \"$(hostname)\" == \"docker\" ]]; then docker service update customers_shepherd; else echo \"Skipped, not a Docker prod host\"; fi"
+"Fluxer update" = "if [[ \"$(hostname)\" == \"fluxer\" ]]; then rexctl upgrade -y --dir /home/steeven/fluxer-container; else echo \"Skipped\"; fi"
 "Mole cleanup" = "if [ -x \"$(command -v mo)\" ]; then mo clean; mo optimize; else echo \"Skipped, no Mole binary found (https://github.com/tw93/Mole)\"; fi"
 
 [python]
 # enable_pip_review = true                         ###disabled by default
 # enable_pip_review_local = true                   ###disabled by default
-enable_pipupgrade = true                         ###disabled by default
+enable_pipupgrade = true ###disabled by default
 # pipupgrade_arguments = "-y -u --pip-path pip"    ###disabled by default
 
 # For the poetry step, by default, Topgrade skips its update if poetry is not
